@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Your White Elephant Number</title>
+  <style>
+    body {
+      background: #f2f2f2;
+      font-family: "Georgia", serif;
+      display: flex;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    .ticket {
+      background: #fff;
+      border: 5px dashed #b30000;
+      width: 350px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.15);
+      border-radius: 12px;
+      position: relative;
+    }
+
+    .ticket:before, .ticket:after {
+      content: "";
+      width: 40px;
+      height: 40px;
+      background: #f2f2f2;
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .ticket:before {
+      left: -20px; 
+      top: 50%; 
+      transform: translateY(-50%);
+    }
+
+    .ticket:after {
+      right: -20px; 
+      top: 50%; 
+      transform: translateY(-50%);
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #b30000;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin-bottom: 25px;
+      color: #006600;
+    }
+
+    #number {
+      font-size: 80px;
+      font-weight: bold;
+      color: #b30000;
+      margin-top: 15px;
+    }
+
+    .small {
+      font-size: 14px;
+      color: #444;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ticket">
+    <h1>White Elephant</h1>
+    <h2>Gift Exchange Number</h2>
+    <div id="number"></div>
+    <div class="small">Show this ticket at your turn</div>
+  </div>
+
+  <script>
+    // One number only — 1 to 40
+    const min = 1;
+    const max = 40;
+
+    const num = Math.floor(Math.random() * (max - min + 1)) + min;
+    document.getElementById("number").textContent = num;
+  </script>
+</body>
+</html>
